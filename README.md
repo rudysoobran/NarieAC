@@ -7,8 +7,7 @@ NarieAC is a clean Material 3 Jetpack Compose universal infrared (IR) air condit
 Once this repository is pushed to GitHub (`main` or `master` branch):
 
 1. GitHub Actions automatically runs the **Build NarieAC APK** workflow (`.github/workflows/build-apk.yml`).
-2. Download `NarieAC.apk` directly from:
-   - The repository **Releases** page (`latest` release → `NarieAC.apk`), or
+2. Download `NarieAC.apk` directly from the [latest APK release](https://github.com/rudysoobran/NarieAC/releases/download/latest/NarieAC.apk), or
    - The **Actions** tab → latest workflow run → **Artifacts** (`NarieAC-APK`).
 
 ## Features
