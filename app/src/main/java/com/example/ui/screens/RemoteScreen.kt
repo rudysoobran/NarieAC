@@ -388,6 +388,38 @@ fun RemoteScreen(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Surface(
+                    onClick = {
+                        showDiagnosticsSheet = false
+                        showCodeSetSheet = true
+                    },
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Active Code Set", style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                text = "${activeUnit.brandName} • ${activeUnit.codeSetName}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text(
+                            text = "Switch",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier.fillMaxWidth()
@@ -579,24 +611,13 @@ private fun RemoteTopBar(
         }
 
         IconButton(
-            onClick = onOpenCodeSets,
-            modifier = Modifier.testTag("code_set_button")
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Tune,
-                contentDescription = "Switch brand code set",
-                tint = MaterialTheme.colorScheme.onSurface
-            )
-        }
-
-        IconButton(
             onClick = onOpenDiagnostics,
             modifier = Modifier.testTag("diagnostics_button")
         ) {
             Icon(
-                imageVector = Icons.Outlined.Sensors,
+                imageVector = Icons.Outlined.Tune,
                 contentDescription = "IR diagnostics and settings",
-                tint = if (hasIrBlaster) palette.activeGreen else MaterialTheme.colorScheme.onSurfaceVariant
+                tint = if (hasIrBlaster) palette.activeGreen else MaterialTheme.colorScheme.onSurface
             )
         }
     }

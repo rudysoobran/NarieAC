@@ -90,14 +90,22 @@ fun CodeScannerSheet(
     var applyToActive by remember(scanState.isOpen, activeUnit?.id) {
         mutableStateOf(activeUnit != null)
     }
-    var roomNameDraft by remember(candidate?.brand?.id, applyToActive) {
+    var hasEditedRoomName by remember(scanState.isOpen) { mutableStateOf(false) }
+    var roomNameDraft by remember(scanState.isOpen) {
         mutableStateOf(
-            if (applyToActive && activeUnit != null) {
+            if (activeUnit != null) activeUnit.roomName
+            else "${candidate?.brand?.name ?: "AC"} Room"
+        )
+    }
+
+    LaunchedEffect(candidate?.brand?.id, applyToActive) {
+        if (!hasEditedRoomName) {
+            roomNameDraft = if (applyToActive && activeUnit != null) {
                 activeUnit.roomName
             } else {
                 "${candidate?.brand?.name ?: "AC"} Room"
             }
-        )
+        }
     }
 
     val pulseScale = remember { Animatable(1f) }
@@ -413,7 +421,10 @@ fun CodeScannerSheet(
             if (!applyToActive || activeUnit == null) {
                 OutlinedTextField(
                     value = roomNameDraft,
-                    onValueChange = { roomNameDraft = it },
+                    onValueChange = {
+                        hasEditedRoomName = true
+                        roomNameDraft = it
+                    },
                     label = { Text("Room Name") },
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
@@ -434,8 +445,8 @@ fun CodeScannerSheet(
                     .testTag("scan_confirm_code_button"),
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = palette.activeGreen,
-                    contentColor = MaterialTheme.colorScheme.surface
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
                 Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(20.dp))

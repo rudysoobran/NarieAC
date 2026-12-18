@@ -194,6 +194,7 @@ fun BrandsScreen(
         val safeIdx = selectedCodeSetIdx.coerceIn(0, brand.codeSets.lastIndex)
         val activeCodeSet = brand.codeSets[safeIdx]
         val palette = LocalClimatePalette.current
+        var testedInSheet by remember(brand.id) { mutableStateOf(false) }
 
         ModalBottomSheet(onDismissRequest = { selectedBrand = null }) {
             Column(
@@ -266,6 +267,7 @@ fun BrandsScreen(
                     OutlinedButton(
                         onClick = {
                             pulseHaptic()
+                            testedInSheet = true
                             onTestPowerSignal(brand.id, activeCodeSet.id, true)
                         },
                         modifier = Modifier
@@ -285,6 +287,7 @@ fun BrandsScreen(
                     OutlinedButton(
                         onClick = {
                             pulseHaptic()
+                            testedInSheet = true
                             onTestPowerSignal(brand.id, activeCodeSet.id, false)
                         },
                         modifier = Modifier
@@ -301,7 +304,8 @@ fun BrandsScreen(
                     }
                 }
 
-                lastTransmission?.let { tx ->
+                if (testedInSheet) {
+                    lastTransmission?.let { tx ->
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
@@ -321,6 +325,7 @@ fun BrandsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
