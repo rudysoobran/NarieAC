@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.ir.AcBrandCatalog
 import com.example.model.AcState
@@ -18,7 +19,8 @@ private val Context.narieDataStore: DataStore<Preferences> by preferencesDataSto
 data class NariePreferences(
     val selectedUnitId: Long = 0L,
     val useFahrenheit: Boolean = false,
-    val hapticFeedback: Boolean = true
+    val hapticFeedback: Boolean = true,
+    val githubDownloadTarget: String = ""
 )
 
 class AcRepository(
@@ -29,6 +31,7 @@ class AcRepository(
         val SELECTED_UNIT_ID = longPreferencesKey("selected_unit_id")
         val USE_FAHRENHEIT = booleanPreferencesKey("use_fahrenheit")
         val HAPTIC_FEEDBACK = booleanPreferencesKey("haptic_feedback")
+        val GITHUB_DOWNLOAD_TARGET = stringPreferencesKey("github_download_target")
     }
 
     val units: Flow<List<AcUnit>> = dao.observeAllUnits().map { list ->
@@ -39,7 +42,8 @@ class AcRepository(
         NariePreferences(
             selectedUnitId = prefs[Keys.SELECTED_UNIT_ID] ?: 0L,
             useFahrenheit = prefs[Keys.USE_FAHRENHEIT] ?: false,
-            hapticFeedback = prefs[Keys.HAPTIC_FEEDBACK] ?: true
+            hapticFeedback = prefs[Keys.HAPTIC_FEEDBACK] ?: true,
+            githubDownloadTarget = prefs[Keys.GITHUB_DOWNLOAD_TARGET] ?: ""
         )
     }
 
@@ -112,6 +116,12 @@ class AcRepository(
     suspend fun setHapticFeedback(enabled: Boolean) {
         context.narieDataStore.edit { prefs ->
             prefs[Keys.HAPTIC_FEEDBACK] = enabled
+        }
+    }
+
+    suspend fun setGithubDownloadTarget(target: String) {
+        context.narieDataStore.edit { prefs ->
+            prefs[Keys.GITHUB_DOWNLOAD_TARGET] = target.trim()
         }
     }
 }

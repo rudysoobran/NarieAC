@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AcUnit
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Star
@@ -60,6 +61,7 @@ fun UnitsScreen(
     onRenameUnit: (AcUnit, String) -> Unit,
     onDeleteUnit: (Long) -> Unit,
     onAddUnitClick: () -> Unit,
+    onOpenFullScreenQr: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var renamingUnit by remember { mutableStateOf<AcUnit?>(null) }
@@ -81,7 +83,7 @@ fun UnitsScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Rooms & Units",
                         style = MaterialTheme.typography.headlineMedium
@@ -90,6 +92,15 @@ fun UnitsScreen(
                         text = "${units.size} paired air conditioner${if (units.size == 1) "" else "s"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                IconButton(
+                    onClick = onOpenFullScreenQr,
+                    modifier = Modifier.testTag("units_qr_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.QrCode2,
+                        contentDescription = "Direct download QR code"
                     )
                 }
             }

@@ -298,6 +298,12 @@ class NarieViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun setGithubDownloadTarget(target: String) {
+        viewModelScope.launch {
+            repository.setGithubDownloadTarget(target)
+        }
+    }
+
     fun testBrandPowerSignal(brandId: String, codeSetId: String, testPowerOn: Boolean) {
         val codeSet = AcBrandCatalog.findCodeSet(brandId, codeSetId)
         val brand = AcBrandCatalog.findBrand(brandId)

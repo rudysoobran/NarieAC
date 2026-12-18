@@ -6,6 +6,8 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -47,5 +49,40 @@ class ExampleRobolectricTest {
         composeRule.onNodeWithTag("nav_brands").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("brand_search_input").assertIsDisplayed()
+    }
+
+    @Test
+    fun `full screen qr code renders for github repository`() {
+        composeRule.waitUntil(timeoutMillis = 5000) {
+            composeRule.onAllNodesWithTag("power_toggle_button").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("nav_units").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("units_qr_button").assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("full_screen_qr_root").assertIsDisplayed()
+        composeRule.onNodeWithTag("qr_repo_input")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performTextInput("octocat/NarieAC")
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("qr_apply_url_button")
+            .performScrollTo()
+            .performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("qr_code_canvas", useUnmergedTree = true)
+            .performScrollTo()
+            .assertIsDisplayed()
+
+        composeRule.onNodeWithTag("qr_code_card")
+            .performScrollTo()
+            .performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("pure_qr_code_canvas", useUnmergedTree = true).assertIsDisplayed()
     }
 }

@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.Eco
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Timer
@@ -104,6 +105,7 @@ fun RemoteScreen(
     onSetHapticFeedback: (Boolean) -> Unit,
     onOpenBrandsSetup: () -> Unit,
     onOpenCodeScanner: (String?) -> Unit,
+    onOpenFullScreenQr: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val activeUnit = uiState.activeUnit
@@ -147,7 +149,8 @@ fun RemoteScreen(
                     onOpenCodeSets = { showCodeSetSheet = true },
                     onOpenDiagnostics = { showDiagnosticsSheet = true },
                     onOpenBrandsSetup = onOpenBrandsSetup,
-                    onOpenCodeScanner = { onOpenCodeScanner(activeUnit.brandId) }
+                    onOpenCodeScanner = { onOpenCodeScanner(activeUnit.brandId) },
+                    onOpenFullScreenQr = onOpenFullScreenQr
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -454,6 +457,51 @@ fun RemoteScreen(
                         }
                     }
                 }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                Surface(
+                    onClick = {
+                        showDiagnosticsSheet = false
+                        onOpenFullScreenQr()
+                    },
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("open_qr_button")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.QrCode2,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column {
+                                Text("GitHub APK Download QR", style = MaterialTheme.typography.titleSmall)
+                                Text(
+                                    text = "Show full-screen QR to share APK",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        Text(
+                            text = "Open",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
                 Spacer(modifier = Modifier.height(24.dp))
             }
         }
@@ -470,7 +518,8 @@ private fun RemoteTopBar(
     onOpenCodeSets: () -> Unit,
     onOpenDiagnostics: () -> Unit,
     onOpenBrandsSetup: () -> Unit,
-    onOpenCodeScanner: () -> Unit
+    onOpenCodeScanner: () -> Unit,
+    onOpenFullScreenQr: () -> Unit
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     val palette = LocalClimatePalette.current
@@ -577,6 +626,14 @@ private fun RemoteTopBar(
                     onClick = {
                         menuExpanded = false
                         onOpenBrandsSetup()
+                    }
+                )
+                DropdownMenuItem(
+                    text = { Text("APK Download QR Code") },
+                    leadingIcon = { Icon(Icons.Outlined.QrCode2, contentDescription = null) },
+                    onClick = {
+                        menuExpanded = false
+                        onOpenFullScreenQr()
                     }
                 )
             }

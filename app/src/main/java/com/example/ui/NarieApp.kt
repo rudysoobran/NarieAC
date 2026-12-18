@@ -1,5 +1,8 @@
 package com.example.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -25,6 +28,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -41,6 +47,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.R
 import com.example.ui.components.CodeScannerSheet
 import com.example.ui.screens.BrandsScreen
+import com.example.ui.screens.FullScreenQrScreen
 import com.example.ui.screens.RemoteScreen
 import com.example.ui.screens.UnitsScreen
 
@@ -88,8 +95,10 @@ fun NarieApp(
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route ?: ROUTE_REMOTE
+    var showFullScreenQr by remember { mutableStateOf(false) }
 
     fun navigateToTab(route: String) {
+        if (uiState.isLoading || navController.currentDestination == null) return
         navController.navigate(route) {
             popUpTo(navController.graph.findStartDestination().id) {
                 saveState = true
@@ -192,7 +201,8 @@ fun NarieApp(
                                 onSetUseFahrenheit = viewModel::setUseFahrenheit,
                                 onSetHapticFeedback = viewModel::setHapticFeedback,
                                 onOpenBrandsSetup = { navigateToTab(ROUTE_BRANDS) },
-                                onOpenCodeScanner = viewModel::openCodeScanner
+                                onOpenCodeScanner = viewModel::openCodeScanner,
+                                onOpenFullScreenQr = { showFullScreenQr = true }
                             )
                         }
                         composable(ROUTE_UNITS) {
@@ -207,7 +217,8 @@ fun NarieApp(
                                 onToggleFavorite = viewModel::toggleFavorite,
                                 onRenameUnit = viewModel::renameUnit,
                                 onDeleteUnit = viewModel::deleteUnit,
-                                onAddUnitClick = { navigateToTab(ROUTE_BRANDS) }
+                                onAddUnitClick = { navigateToTab(ROUTE_BRANDS) },
+                                onOpenFullScreenQr = { showFullScreenQr = true }
                             )
                         }
                         composable(ROUTE_BRANDS) {
@@ -248,4 +259,16 @@ fun NarieApp(
             navigateToTab(ROUTE_REMOTE)
         }
     )
+
+    AnimatedVisibility(
+        visible = showFullScreenQr,
+        enter = fadeIn(),
+        exit = fadeOut()
+    ) {
+        FullScreenQrScreen(
+            savedRepoOrUrl = uiState.preferences.githubDownloadTarget,
+            onSaveRepoOrUrl = viewModel::setGithubDownloadTarget,
+            onClose = { showFullScreenQr = false }
+        )
+    }
 }
