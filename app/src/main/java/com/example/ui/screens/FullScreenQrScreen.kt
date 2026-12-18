@@ -297,7 +297,7 @@ fun FullScreenQrScreen(
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = "Enter username/repo (e.g. alex/NarieAC) or paste a full GitHub release APK URL.",
+                                        text = "Enter username/repo (e.g. rudysoobran/NarieAC) or paste a full GitHub release APK URL.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -308,7 +308,7 @@ fun FullScreenQrScreen(
                                             draftInput = it
                                             copiedFeedback = false
                                         },
-                                        placeholder = { Text("username/NarieAC") },
+                                        placeholder = { Text(QrCodeGenerator.DEFAULT_GITHUB_REPO_URL) },
                                         singleLine = true,
                                         shape = RoundedCornerShape(16.dp),
                                         modifier = Modifier

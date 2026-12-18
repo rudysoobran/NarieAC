@@ -63,18 +63,16 @@ class ExampleRobolectricTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("full_screen_qr_root").assertIsDisplayed()
-        composeRule.onNodeWithTag("qr_repo_input")
+        composeRule.onNodeWithTag("qr_code_canvas", useUnmergedTree = true)
             .performScrollTo()
             .assertIsDisplayed()
-            .performTextInput("octocat/NarieAC")
-        composeRule.waitForIdle()
 
-        composeRule.onNodeWithTag("qr_apply_url_button")
+        // Verify edit toggle reveals the URL input, then switch back to full-screen QR
+        composeRule.onNodeWithTag("qr_edit_button")
             .performScrollTo()
             .performClick()
         composeRule.waitForIdle()
-
-        composeRule.onNodeWithTag("qr_code_canvas", useUnmergedTree = true)
+        composeRule.onNodeWithTag("qr_repo_input")
             .performScrollTo()
             .assertIsDisplayed()
 

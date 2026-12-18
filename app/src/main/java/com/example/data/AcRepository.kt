@@ -11,6 +11,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.example.ir.AcBrandCatalog
 import com.example.model.AcState
 import com.example.model.AcUnit
+import com.example.util.QrCodeGenerator
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -20,7 +21,7 @@ data class NariePreferences(
     val selectedUnitId: Long = 0L,
     val useFahrenheit: Boolean = false,
     val hapticFeedback: Boolean = true,
-    val githubDownloadTarget: String = ""
+    val githubDownloadTarget: String = QrCodeGenerator.DEFAULT_GITHUB_REPO_URL
 )
 
 class AcRepository(
@@ -43,7 +44,9 @@ class AcRepository(
             selectedUnitId = prefs[Keys.SELECTED_UNIT_ID] ?: 0L,
             useFahrenheit = prefs[Keys.USE_FAHRENHEIT] ?: false,
             hapticFeedback = prefs[Keys.HAPTIC_FEEDBACK] ?: true,
-            githubDownloadTarget = prefs[Keys.GITHUB_DOWNLOAD_TARGET] ?: ""
+            githubDownloadTarget = prefs[Keys.GITHUB_DOWNLOAD_TARGET]
+                ?.takeIf { it.isNotBlank() }
+                ?: QrCodeGenerator.DEFAULT_GITHUB_REPO_URL
         )
     }
 

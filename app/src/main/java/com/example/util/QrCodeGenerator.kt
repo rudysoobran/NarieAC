@@ -22,6 +22,8 @@ data class QrMatrix(
 
 object QrCodeGenerator {
 
+    const val DEFAULT_GITHUB_REPO_URL = "https://github.com/rudysoobran/NarieAC"
+
     fun encode(content: String): QrMatrix? {
         val trimmed = content.trim()
         if (trimmed.isEmpty()) return null
@@ -55,7 +57,7 @@ object QrCodeGenerator {
                 !raw.contains("/releases", ignoreCase = true) &&
                 !raw.endsWith(".apk", ignoreCase = true)
             ) {
-                val cleaned = raw.trimEnd('/')
+                val cleaned = raw.trimEnd('/').removeSuffix(".git")
                 "$cleaned/releases/latest/download/NarieAC.apk"
             } else {
                 raw
