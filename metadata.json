@@ -1,0 +1,6 @@
+{
+  "name": "NarieAC",
+  "description": "Universal infrared air conditioner remote control for all major AC brands.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
